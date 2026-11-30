@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="3; url=https://knuhub.com/">
 <title>주소가 변경되었습니다</title>
 <style>
 :root{--bg:#f5f7fa;--card:#fff;--fg:#1d1d1f;--mute:#5b6270;--accent:#0b5fff;--tint:#eaf1ff;--line:#d5def0}
@@ -18,33 +19,22 @@ p{margin:0 0 14px;color:var(--mute);word-break:keep-all}
 .count b{color:var(--accent);font-size:20px}
 a.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
 small{display:block;margin-top:14px;color:var(--mute);word-break:break-all}
-[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="card">
-<h1 id="ttl">주소가 변경되었습니다</h1>
-<p id="msg">의료폐기물 안내 페이지가 새 주소(knuhub.com)로 이전되었습니다.</p>
-<div class="notice" id="qr">처리지침표의 QR코드를 다시 스캔해 주세요.</div>
+<h1>주소가 변경되었습니다</h1>
+<p>의료폐기물 안전관리 사이트가 새 주소(knuhub.com)로 이전되었습니다.</p>
+<div class="notice">처리지침표의 QR코드를 다시 스캔해 주세요.</div>
 <div class="count" aria-live="polite"><b id="sec">3</b>초 후 새 페이지로 이동합니다.</div>
-<a class="btn" id="go" href="https://knuhub.com/inspection">지금 이동</a>
-<small id="url">https://knuhub.com/inspection</small>
+<a class="btn" href="https://knuhub.com/">지금 이동</a>
+<small>https://knuhub.com/</small>
 <noscript><small>자동 이동이 되지 않으면 위 버튼을 눌러 주세요.</small></noscript>
 </div>
 <script>
 (function () {
-  // 옛 신청 페이지(container)·처음 주소로 들어온 사람은 새 신청 페이지로, 그 밖의 옛 주소는 점검 안내(inspection)로 보낸다.
-  var P = location.pathname;
-  var isApply = /(^|\/)container(\.html)?\/?$/i.test(P) || /^\/(waste\/?)?(index\.html)?$/i.test(P);   // container 와 처음 주소(/waste/)
-  var URL = isApply ? "https://knuhub.com/container" : "https://knuhub.com/inspection";
-  if (isApply) {
-    document.title = "신청 페이지 주소가 변경되었습니다";
-    document.getElementById("ttl").textContent = "신청 페이지 주소가 변경되었습니다";
-    document.getElementById("msg").textContent = "의료폐기물 용기 신청 페이지가 새 주소(knuhub.com)로 이전되었습니다.";
-    document.getElementById("qr").hidden = true;
-  }
-  document.getElementById("go").href = URL;
-  document.getElementById("url").textContent = URL;
+  // 옛 주소로 들어온 모든 사람을 3초 뒤 새 메인 페이지로 보낸다.
+  var URL = "https://knuhub.com/";
   var left = 3, el = document.getElementById("sec");
   var t = setInterval(function () {
     left--;
